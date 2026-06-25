@@ -1,0 +1,66 @@
+# Redrob Hackathon — Submission Metadata
+#
+# Identity / repo / sandbox fields are placeholders — fill them in before you
+# submit via the portal. The methodology, compute, AI-tools and declarations
+# sections are completed to match this codebase.
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "AtBit"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/akshit-sr/aiI-engineer-candidate-ranking-system"
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.xlsx"
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "Local Windows box"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.10+"
+  os: "Windows 11"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+# ============================================================================
+# AI tools declaration
+# ============================================================================
+ai_tools_used:
+  - "Claude"
+
+# ============================================================================
+# Approach summary
+# ============================================================================
+methodology_summary: |
+  Deterministic rule-based ranker with explicit reasoning capture. Five scoring
+  components (skill match, title+career fit, experience, location, education) are
+  combined as a weighted sum, then multiplied by a behavioral-signal modifier and
+  a honeypot kill-switch. Title and career history are the heaviest signal: the
+  ranker reasons about JD intent rather than keyword count, penalising
+  non-engineering current roles, entirely-services careers, off-domain (CV/speech)
+  specialisms and pure-research backgrounds, while rewarding shipped ranking/
+  search/recommender systems at product companies. Skills are weighted by
+  proficiency and an endorsement-plus-duration trust multiplier so keyword
+  stuffers earn little credit. The honeypot detector forces subtly-impossible
+  profiles (tenure exceeding company/career age, expert skills with zero months
+  used, future-dated jobs) toward zero. Behavioral signals down-weight
+  candidates who are not actually reachable. Runs CPU-only, streaming, in well
+  under five minutes.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
